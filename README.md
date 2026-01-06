@@ -133,6 +133,17 @@ or deep learning–based segmentation models (e.g., U-Net, Cellpose).
 
 ---
 
+## Data / Image Attribution
+The example microscopy image used in this repository was sourced from the NIH Common Fund
+4D Nucleome (4DN) program highlight: “Shapes of Cell Nuclei Determine Immune Cell Identity.”
+
+Source:
+https://commonfund.nih.gov/4DNucleome/highlights/shapes-cell-nuclei-determine-immune-cell-identity
+
+Courtesy: NIH Common Fund / 4D Nucleome (4DN). No endorsement is implied.
+
+---
+
 ## Potential Extensions
 - Deep learning–based segmentation (e.g., U-Net, Cellpose, StarDist)
 - Batch and multi-image processing
