@@ -50,9 +50,11 @@ For each input image, the pipeline generates and stores multiple analysis artifa
 
 ---
 
-## Example Analysis Output
+## Example Analysis Outputs
 
-### Segmentation Mask
+### Brightfield / Blood Smear Image
+
+#### Segmentation Mask
 ![Segmentation mask](examples/mask.png)
 
 Binary mask generated using classical image processing techniques to identify
@@ -60,7 +62,7 @@ cellular structures.
 
 ---
 
-### Overlay Visualization
+#### Overlay Visualization
 ![Segmentation overlay](examples/overlay.png)
 
 Segmentation contours overlaid on the original microscopy image for visual
@@ -68,7 +70,7 @@ quality control.
 
 ---
 
-### Extracted Quantitative Features (Preview)
+#### Extracted Quantitative Features (Preview)
 
 | label | area | perimeter | centroid-0 | centroid-1 | eccentricity | mean_intensity |
 |------:|-----:|----------:|-----------:|-----------:|-------------:|---------------:|
@@ -78,6 +80,28 @@ quality control.
 | 4 | 6415.0 | 377.15 | 21.77 | 291.33 | 0.94 | 221.52 |
 
 *Full feature table available in `examples/features.csv`.*
+
+---
+
+### Fluorescence Microscopy (DAPI-Stained Nuclei)
+
+To validate the pipeline on an imaging modality well-suited for classical
+segmentation, the analysis was also applied to fluorescence microscopy images
+of DAPI-stained nuclei.
+
+In this setting, nuclei exhibit high contrast against a dark background,
+enabling robust object separation using global thresholding and watershed
+segmentation.
+
+#### Overlay Visualization
+![DAPI nuclei overlay](examples/overlay-2.png)
+
+#### Segmentation Mask
+![DAPI nuclei mask](examples/mask-2.png)
+
+Compared to brightfield blood smear images, this modality yields clean,
+object-level segmentation with one label per nucleus and well-behaved
+quantitative measurements.
 
 ---
 
@@ -100,17 +124,18 @@ commonly used in biological image analysis.
 
 ## Limitations and Notes on Biological Morphology
 The classical segmentation approach used in this pipeline performs well for
-round, high-contrast cellular structures (e.g., erythrocytes), but does not fully
-resolve complex internal morphologies such as the **multi-lobed nuclei of neutrophils**.
+round, high-contrast cellular structures, but does not fully resolve complex
+internal morphologies such as the **multi-lobed nuclei of neutrophils** in
+brightfield blood smear images.
 
-In blood smear images, neutrophil nuclei are darker, elongated, and internally
-connected structures that are challenging for global thresholding and
-watershed-based segmentation. Accurately separating individual nuclear lobes
-typically requires stain-aware processing, multi-stage segmentation, or
-learning-based methods.
+Neutrophil nuclei are darker, elongated, and internally connected structures
+that violate the assumptions of global thresholding and distance-based
+watershed segmentation. Accurately separating individual nuclear lobes typically
+requires stain-aware processing, multi-stage segmentation, or learning-based
+methods.
 
-This limitation motivates future extensions using nucleus-specific thresholding
-or deep learning–based segmentation models (e.g., U-Net, Cellpose).
+When applied to fluorescence microscopy with nucleus-specific staining (e.g.,
+DAPI), the same pipeline yields substantially improved segmentation performance.
 
 ---
 
@@ -134,8 +159,9 @@ or deep learning–based segmentation models (e.g., U-Net, Cellpose).
 ---
 
 ## Data / Image Attribution
-The example microscopy image used in this repository was sourced from the NIH Common Fund
-4D Nucleome (4DN) program highlight: “Shapes of Cell Nuclei Determine Immune Cell Identity.”
+The brightfield microscopy image used in this repository was sourced from the
+NIH Common Fund 4D Nucleome (4DN) program highlight:
+“Shapes of Cell Nuclei Determine Immune Cell Identity.”
 
 Source:
 https://commonfund.nih.gov/4DNucleome/highlights/shapes-cell-nuclei-determine-immune-cell-identity
