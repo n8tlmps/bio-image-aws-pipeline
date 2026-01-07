@@ -52,7 +52,7 @@ For each input image, the pipeline generates and stores multiple analysis artifa
 
 ## Example Analysis Outputs
 
-### Brightfield / Blood Smear Image
+### Stained Microscopy Image with Complex Cellular Morphology
 
 #### Segmentation Mask
 ![Segmentation mask](examples/mask.png)
@@ -99,9 +99,9 @@ segmentation.
 #### Segmentation Mask
 ![DAPI nuclei mask](examples/mask-2.png)
 
-Compared to brightfield blood smear images, this modality yields clean,
-object-level segmentation with one label per nucleus and well-behaved
-quantitative measurements.
+Compared to stained microscopy images with non–nucleus-specific contrast,
+this modality yields clean, object-level segmentation with one label per
+nucleus and well-behaved quantitative measurements.
 
 ---
 
@@ -126,7 +126,7 @@ commonly used in biological image analysis.
 The classical segmentation approach used in this pipeline performs well for
 round, high-contrast cellular structures, but does not fully resolve complex
 internal morphologies such as the **multi-lobed nuclei of neutrophils** in
-brightfield blood smear images.
+stained microscopy images with non–nucleus-specific contrast.
 
 Neutrophil nuclei are darker, elongated, and internally connected structures
 that violate the assumptions of global thresholding and distance-based
@@ -159,7 +159,7 @@ DAPI), the same pipeline yields substantially improved segmentation performance.
 ---
 
 ## Data / Image Attribution
-The brightfield microscopy image used in this repository was sourced from the
+The stained microscopy image used in this repository was sourced from the
 NIH Common Fund 4D Nucleome (4DN) program highlight:
 “Shapes of Cell Nuclei Determine Immune Cell Identity.”
 
